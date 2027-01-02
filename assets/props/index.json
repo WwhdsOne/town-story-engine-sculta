@@ -1,0 +1,17 @@
+{
+  "book": {"name":"精装书","hand":true,"offset":[0,-0.46,-1.19],"rotation":[-90,0,0]},
+  "bouquet": {"name":"玫瑰手捧花","hand":true,"offset":[0,-0.04,-1.15],"rotation":[-90,0,0]},
+  "camera": {"name":"复古相机","hand":true,"offset":[0,-0.22,-1.24],"rotation":[-90,0,0]},
+  "flask": {"name":"锥形实验烧瓶","hand":true,"offset":[0,-0.37,-1.52],"rotation":[-90,0,0]},
+  "gift": {"name":"丝带礼盒","hand":true,"offset":[0,-0.18,-1.54],"rotation":[-90,0,0]},
+  "invitation": {"name":"烫金结婚请柬","hand":true,"offset":[0,-0.18,-1.03],"rotation":[-90,0,0]},
+  "laptop": {"name":"笔记本电脑","hand":false},
+  "microphone": {"name":"无线话筒","hand":true,"offset":[0,-0.36,-1.07],"rotation":[-90,0,0]},
+  "monitor": {"name":"宽屏显示器","hand":false},
+  "mug": {"name":"拉花咖啡杯","hand":true,"offset":[0.23,-0.16,-1.32],"rotation":[-90,0,0]},
+  "pen": {"name":"金尖钢笔","hand":true,"offset":[0,0.12,-1.054],"rotation":[-90,0,0]},
+  "phone": {"name":"聊天手机","hand":true,"offset":[0,-0.52,-1.056],"rotation":[-90,0,0]},
+  "pod": {"name":"用户部署舱","hand":false},
+  "promise": {"name":"红宝石婚戒","hand":true,"offset":[0,0.41,-1.045],"rotation":[-90,0,0]},
+  "trophy": {"name":"冠军奖杯","hand":true,"offset":[0,-0.5,-1.434],"rotation":[-90,0,0]}
+}

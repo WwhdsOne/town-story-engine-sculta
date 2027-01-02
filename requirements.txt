@@ -1,0 +1,5 @@
+numpy==2.6.0
+Pillow==13.0.0
+opencv-python-headless==4.10.0.84
+imageio-ffmpeg==0.8.2
+espeakng-loader==0.2.4

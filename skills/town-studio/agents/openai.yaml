@@ -1,0 +1,4 @@
+interface:
+  display_name: "扎啤小镇 Blender 工作流"
+  short_description: "在 Windows 或 Mac 上安装并验证 Blender EEVEE 有声试拍"
+  default_prompt: "Use $town-studio to install Town Story Engine from https://github.com/WwhdsOne/town-story-engine-blender with all dependencies on this Windows PC or Mac, render and verify a sample with Mandarin dialogue and Chinese subtitles in Blender EEVEE, then show me the MP4."

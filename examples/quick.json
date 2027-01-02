@@ -1,0 +1,49 @@
+{
+  "scenes": [
+    {
+      "set": "lane",
+      "actors": {
+        "user": [
+          2.1,
+          0,
+          23
+        ],
+        "qianwen": [
+          -2.1,
+          0,
+          -23
+        ]
+      },
+      "props": [
+        {
+          "id": "invitation",
+          "hand": "user"
+        }
+      ],
+      "shots": [
+        {
+          "actor": "user",
+          "say": "大小姐，今天有空吗？",
+          "motion": "hold_forward",
+          "face": "blushing",
+          "camera": [
+            0,
+            0,
+            3.25,
+            15.5,
+            5,
+            5
+          ],
+          "duration": 1.65
+        },
+        {
+          "actor": "qianwen",
+          "say": "请柬都写好了？",
+          "motion": "point",
+          "face": "sus",
+          "duration": 1.45
+        }
+      ]
+    }
+  ]
+}

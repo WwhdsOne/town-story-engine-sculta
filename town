@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+bin="$PWD/.cache/studio/venv/bin"
+[ -x "$bin/python" ] || { echo "Please run sh install-preview.sh --local first." >&2; exit 1; }
+export PATH="$bin:$PATH" PYTHONUTF8=1
+unset PYTHONPATH PYTHONHOME IMAGEIO_FFMPEG_EXE
+exec "$bin/python" town.py "$@"

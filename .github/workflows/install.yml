@@ -1,0 +1,45 @@
+name: Install, check models and synthesize speech
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Install from this commit on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $entry = Invoke-RestMethod "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/install.ps1"
+          & ([scriptblock]::Create($entry.Replace('refs/heads/main', $env:GITHUB_SHA))) -CheckOnly
+          Set-Location "$HOME\Town-Blender"
+          $env:PATH = "$PWD\.cache\studio\venv\Scripts;" + $env:PATH
+          .\town.cmd check examples\reel.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.cache\studio\venv\Scripts\python.exe -X utf8 -c "from pathlib import Path; from studio.demo_voice import demo_voice; demo_voice(Path('output/demo.wav'))"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.cache\studio\venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
+      - name: Install from this commit on macOS
+        if: runner.os == 'macOS'
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install-preview.sh" | sed "s@refs/heads/main@$GITHUB_SHA@g" | /bin/sh -s -- --check-only
+          cd "$HOME/Town-Blender"
+          ./town check examples/reel.json
+          export PATH="$PWD/.cache/studio/venv/bin:$PATH"
+          python -c "from pathlib import Path; from studio.demo_voice import demo_voice; demo_voice(Path('output/demo.wav'))"
+          python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: demo-${{ runner.os }}-${{ runner.arch }}
+          path: ~/Town-Blender/output/
+          retention-days: 3
+          if-no-files-found: error

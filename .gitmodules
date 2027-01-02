@@ -1,0 +1,3 @@
+[submodule "vendor/town-story-engine"]
+	path = vendor/town-story-engine
+	url = https://github.com/CocajolaOffical/town-story-engine.git

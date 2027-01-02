@@ -1,0 +1,283 @@
+{
+  "user": {
+    "name": "用户",
+    "base": "red",
+    "variant": "m",
+    "face": "m",
+    "palette": {
+      "lining": "fff6e5",
+      "lapel": "801630",
+      "bow": "151731",
+      "button": "ffc856"
+    },
+    "wear": [
+      {
+        "asset": "cast/tuxedo",
+        "parent": "Torso",
+        "loc": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "qianwen": {
+    "name": "千问大小姐",
+    "base": "mia",
+    "variant": "q",
+    "face": "qlook",
+    "palette": {
+      "navy": "293460",
+      "blue": "455195",
+      "iris": "798bd0",
+      "gold": "ffd273",
+      "ivory": "fff7ed",
+      "white": "ebeeff",
+      "jewel": "81ccff",
+      "hair": "9698ee",
+      "light": "bcc5ff",
+      "mid": "8188d8",
+      "dark": "656ab5",
+      "skin": "ffe3d8",
+      "enamel": "ffffff"
+    },
+    "wear": [
+      {
+        "asset": "cast/sapphire",
+        "parent": "Torso",
+        "loc": [
+          0,
+          0.565,
+          0.675
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "gemini": {
+    "name": "Gemini 猫娘",
+    "base": "mia",
+    "variant": "g",
+    "face": "g",
+    "palette": {
+      "hair": "8c76ee",
+      "dark": "5140af",
+      "light": "dca2ff",
+      "navy": "26144c",
+      "cloth": "552c96",
+      "accent": "ae62ef",
+      "gold": "ffcd63",
+      "jewel": "55e9ff"
+    },
+    "wear": [
+      {
+        "asset": "cast/twin_star",
+        "parent": "Head",
+        "loc": [
+          -0.559,
+          0.665,
+          0.284
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "claude": {
+    "name": "Claude 老师",
+    "base": "mia",
+    "variant": "c",
+    "face": "c",
+    "palette": {
+      "hair": "ed7935",
+      "dark": "a74123",
+      "light": "ffa95b",
+      "navy": "38233b",
+      "cloth": "fff1d7",
+      "accent": "dc5b28",
+      "gold": "ffb83d",
+      "jewel": "ff952e"
+    },
+    "wear": [
+      {
+        "asset": "cast/marigold",
+        "parent": "Head",
+        "loc": [
+          -0.695,
+          0.596,
+          0.318
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "deepseek": {
+    "name": "DeepSeek 小鲸鱼",
+    "base": "mia",
+    "variant": "d",
+    "face": "d",
+    "palette": {
+      "hair": "254583",
+      "dark": "152654",
+      "light": "438bce",
+      "navy": "193372",
+      "cloth": "fffaff",
+      "accent": "72cffa",
+      "gold": "f8cc77",
+      "jewel": "42dafa"
+    },
+    "wear": [
+      {
+        "asset": "cast/whale",
+        "parent": "Torso",
+        "loc": [
+          0,
+          1.101,
+          -1.76
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "glm": {
+    "name": "GLM 学姐",
+    "base": "mia",
+    "variant": "l",
+    "face": "l",
+    "palette": {
+      "hair": "20182f",
+      "dark": "110e19",
+      "light": "514064",
+      "navy": "251531",
+      "cloth": "fff5ed",
+      "accent": "81213a",
+      "gold": "9b77c6",
+      "jewel": "d3335c"
+    },
+    "wear": [
+      {
+        "asset": "cast/scholar",
+        "parent": "Head",
+        "loc": [
+          -0.68,
+          0.721,
+          0.276
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "grok": {
+    "name": "Grok 妹妹",
+    "base": "mia",
+    "variant": "r",
+    "face": "r",
+    "palette": {
+      "hair": "f7bf87",
+      "dark": "bc745b",
+      "light": "ffe4bb",
+      "navy": "181224",
+      "cloth": "302238",
+      "accent": "821739",
+      "gold": "eaa747",
+      "jewel": "b7354f"
+    },
+    "wear": [
+      {
+        "asset": "cast/crown",
+        "parent": "Head",
+        "loc": [
+          0,
+          -0.016,
+          0.625
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "doubao": {
+    "name": "豆包店主",
+    "base": "mia",
+    "variant": "o",
+    "face": "o",
+    "palette": {
+      "hair": "36222d",
+      "dark": "200f1c",
+      "light": "724636",
+      "navy": "261b2d",
+      "cloth": "bd222c",
+      "accent": "ed3948",
+      "gold": "ffd178",
+      "jewel": "eac478"
+    },
+    "wear": [
+      {
+        "asset": "cast/plum",
+        "parent": "Torso",
+        "loc": [
+          -0.561,
+          0.663,
+          0.386
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "gpt": {
+    "name": "GPT 龙娘",
+    "base": "mia",
+    "variant": "a",
+    "face": "a",
+    "palette": {
+      "hair": "e1dfff",
+      "dark": "a99cd7",
+      "light": "fffaff",
+      "navy": "7864af",
+      "cloth": "fffaff",
+      "accent": "b9abff",
+      "gold": "d7dafa",
+      "jewel": "89caff"
+    },
+    "wear": [
+      {
+        "asset": "cast/trinity",
+        "parent": "Head",
+        "loc": [
+          -0.618,
+          0.582,
+          0.234
+        ],
+        "scale": 1
+      }
+    ]
+  },
+  "user2": {
+    "name": "用户 2.0",
+    "base": "mia",
+    "variant": "v",
+    "face": "v",
+    "palette": {
+      "hair": "211e32",
+      "dark": "110f1b",
+      "light": "4d4565",
+      "navy": "b70e31",
+      "cloth": "fff5e8",
+      "accent": "f22b48",
+      "gold": "ffd16a",
+      "jewel": "ff739c"
+    },
+    "wear": [
+      {
+        "asset": "cast/version",
+        "parent": "Head",
+        "loc": [
+          -0.527,
+          0.606,
+          0.381
+        ],
+        "scale": 1
+      }
+    ]
+  }
+}

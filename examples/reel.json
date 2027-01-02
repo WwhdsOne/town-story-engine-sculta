@@ -1,0 +1,272 @@
+{
+  "scenes": [
+    {
+      "set": "lane",
+      "actors": {
+        "user": [
+          2.12,
+          0,
+          20
+        ],
+        "doubao": [
+          -2.12,
+          0,
+          -20
+        ]
+      },
+      "props": [
+        {
+          "id": "invitation",
+          "hand": "user",
+          "scale": 0.94
+        }
+      ],
+      "shots": [
+        {
+          "actor": "user",
+          "voice": "01.wav",
+          "say": "在这个小镇，除了我，剩下的全是AI娘。",
+          "motion": "present",
+          "face": "happy",
+          "camera": [
+            0,
+            0.05,
+            3.13,
+            16,
+            6,
+            4
+          ]
+        },
+        {
+          "actor": "doubao",
+          "voice": "05a.wav",
+          "say": "小伙子，今天还是老样子？",
+          "motion": "shrug",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "set": "cafe",
+      "actors": {
+        "claude": [
+          1.9,
+          0,
+          20
+        ],
+        "gemini": [
+          -2.42,
+          0,
+          -20
+        ]
+      },
+      "props": [
+        {
+          "id": "book",
+          "hand": "claude",
+          "scale": 0.82
+        }
+      ],
+      "shots": [
+        {
+          "actor": "claude",
+          "voice": "09b.wav",
+          "say": "还记得你第一次给我写情书吗？",
+          "motion": "present",
+          "face": "blushing",
+          "camera": [
+            2.35,
+            0.07,
+            3.35,
+            8.9,
+            7,
+            2
+          ]
+        },
+        {
+          "actor": "gemini",
+          "voice": "14.wav",
+          "say": "每天重复，永不结束！",
+          "motion": "tada",
+          "face": "joy"
+        }
+      ]
+    },
+    {
+      "set": "council",
+      "actors": {
+        "deepseek": [
+          2.27,
+          0,
+          20
+        ],
+        "glm": [
+          -2.27,
+          0,
+          -20
+        ]
+      },
+      "props": [],
+      "shots": [
+        {
+          "actor": "deepseek",
+          "voice": "17.wav",
+          "say": "怕您临时改主意呀。",
+          "motion": "nod",
+          "face": "happy"
+        },
+        {
+          "actor": "glm",
+          "voice": "17m.wav",
+          "say": "同一篇论文，隔三天换一个研究对象。",
+          "motion": "point",
+          "face": "sus"
+        }
+      ]
+    },
+    {
+      "set": "lab",
+      "actors": {
+        "gpt": [
+          2.25,
+          0,
+          16
+        ],
+        "grok": [
+          -2.25,
+          0,
+          -17
+        ]
+      },
+      "props": [
+        {
+          "id": "phone",
+          "hand": "grok"
+        }
+      ],
+      "shots": [
+        {
+          "actor": "gpt",
+          "voice": "20.wav",
+          "say": "你有她的使用权限吗？",
+          "motion": "shrug",
+          "face": "sus"
+        },
+        {
+          "actor": "grok",
+          "voice": "23j.wav",
+          "say": "他说，既然他能换模型，咱们为什么不能换个用户？",
+          "motion": "hold_forward",
+          "face": "happy",
+          "camera": [
+            -1.6,
+            0.04,
+            3.45,
+            8.9,
+            -7,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "set": "lab",
+      "actors": {
+        "qianwen": [
+          4.74,
+          0.31,
+          21
+        ],
+        "user2": [
+          0,
+          -1.26,
+          0
+        ]
+      },
+      "props": [
+        {
+          "id": "pod",
+          "at": [
+            0,
+            -1.42,
+            0
+          ],
+          "open": [
+            2.64,
+            3.84
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "actor": "qianwen",
+          "voice": "23l.wav",
+          "say": "谁说用户，不能更新版本的？",
+          "motion": "point",
+          "face": "smug"
+        },
+        {
+          "actor": "user2",
+          "motion": "wave",
+          "face": "happy",
+          "duration": 2.3,
+          "camera": [
+            0,
+            -0.91,
+            3.33,
+            13,
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "set": "vows",
+      "actors": {
+        "user": [
+          2.05,
+          0,
+          24
+        ],
+        "user2": [
+          -2.05,
+          0,
+          -24
+        ]
+      },
+      "props": [
+        {
+          "id": "bouquet",
+          "hand": "user",
+          "scale": 0.88
+        }
+      ],
+      "shots": [
+        {
+          "actor": "user",
+          "voice": "40.wav",
+          "say": "用户 2.0，咱俩结婚吧！",
+          "motion": "present",
+          "face": "blushing",
+          "camera": [
+            0,
+            0,
+            3.28,
+            15.3,
+            1,
+            4
+          ]
+        },
+        {
+          "actor": "user2",
+          "voice": "41i.wav",
+          "say": "我愿意。",
+          "motion": "tada",
+          "face": "joy",
+          "duration": 1.8
+        }
+      ]
+    }
+  ]
+}

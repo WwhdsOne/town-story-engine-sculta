@@ -5,7 +5,7 @@
 __pycache__/
 *.py[cod]
 *.blend*
-!/assets/cast/glm.blend
+!/assets/cast/*.blend
 *.glb
 !/assets/cast/*.glb
 !/assets/sets/*.glb

@@ -43,7 +43,7 @@ Invoke-RestMethod https://raw.githubusercontent.com/WwhdsOne/town-story-engine-b
 
 **Blender**　Apple Silicon 和 Windows x64 优先复用已安装的 Blender 5.x。可在安装或渲染前将 `BLENDER` 设为可执行文件的完整路径，macOS 指向应用包中的 `Contents/MacOS/Blender`，Windows 指向 `blender.exe`。如无兼容版本，安装器会从 Blender 官方下载 5.3.1，核对 SHA-256 后放入项目的 `.cache/studio/blender/`。若这一步失败，报告原因并排查。
 
-**升级旧项目**　已有目录会沿用本地源码。Git 克隆先确认分支和本地改动，在干净的主分支上执行 `git pull --ff-only`，再按表中第一行安装。没有 Git 的旧项目可用最新版安装脚本指定新的空目录，保留原项目与素材。
+**升级旧项目**　已有目录会沿用本地源码。Git 克隆先确认分支和本地改动，在干净的主分支上执行 `git pull --ff-only`，再按表中第一行安装。若本地克隆与远程已无共同历史，或使用归档安装的旧项目，请用最新版安装脚本指定新的空目录，再迁移自己的剧本和素材。保留原有本地改动。
 
 ## 自动验收与交付
 
@@ -55,7 +55,9 @@ Invoke-RestMethod https://raw.githubusercontent.com/WwhdsOne/town-story-engine-b
 
 使用 Blender EEVEE 拍摄。缺少兼容版本或拍摄失败时先排查。默认逐场拍摄，内存充足可用 `--jobs 2`。试拍以实际日志里的 `Blender EEVEE` 和设备名为准。标为“复用”的场景读取了缓存，更改输出目录不会强制重拍。
 
-使用 Blender 直接编辑 `assets/` 下的 GLB。保留节点名和原点，贴图内嵌。在 Blender 中打开 `assets/cast/glm.blend` 可预览 GLM 学姐的狐耳和白尖狐尾。剧本里的狐耳与狐尾由 `studio/glm.py` 生成。修改后运行 `./town build` 核对资产并试拍受影响的场景。需要 Windows 命令时使用 `.\town.cmd`。
+试镜时，从[角色表](../../assets/cast/README.md)查找九位 AI 娘的 ID，用 Blender 5.x 单独打开对应的 `assets/cast/<id>.blend`。每份工程都已打包贴图，按空格可播放 7.5 秒转身动画。
+
+剧本拍摄时，引擎按角色索引、GLB 穿戴和造型代码重新装配人物。修改独立试镜工程不会自动更新剧本中的角色。要调整拍摄用的 GLB，请用 Blender 编辑 `assets/` 下的模型，保留节点名和原点，贴图内嵌。GLM 学姐的狐耳与狐尾由 `studio/glm.py` 生成。修改后运行 `./town build` 核对资产并试拍受影响的场景。需要 Windows 命令时使用 `.\town.cmd`。
 
 ## 制作自己的故事
 

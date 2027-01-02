@@ -2,7 +2,7 @@
 
 写两句对白，选好演员和片场，就能在本机拍一条带普通话配音、口型和字幕的竖屏 3D 动画。**9 位 AI 娘、1 位男主、5 个片场和 15 件道具**都能直接用。
 
-[安装 Skill](skills/town-studio/SKILL.md) · [安装测试记录](https://github.com/WwhdsOne/town-story-engine-blender/actions/workflows/install.yml) · [下载 GLM 学姐模型](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/glm.blend) · [全员图鉴](docs/cast.jpg) · [B 站找 UP 主](https://space.bilibili.com/85778548)
+[安装 Skill](skills/town-studio/SKILL.md) · [安装测试记录](https://github.com/WwhdsOne/town-story-engine-blender/actions/workflows/install.yml) · [下载九位 AI 娘模型](#models) · [全员图鉴](docs/cast.jpg) · [B 站找 UP 主](https://space.bilibili.com/85778548)
 
 ## 一句话安装 · One-line install
 
@@ -30,16 +30,25 @@ Invoke-RestMethod https://raw.githubusercontent.com/WwhdsOne/town-story-engine-b
 
 安装器检查 35 个 GLB，试拍[街头请柬](examples/quick.json)并逐帧核对有声 MP4，末尾打印 `output/quick-*/video.mp4`。相同目录再次运行会沿用已有代码。升级、指定安装目录或只检查环境，请看[本地安装说明](skills/town-studio/SKILL.md)。
 
-## GLM 学姐 · 狐耳和白尖狐尾
+<a id="models"></a>
+
+## 九位 AI 娘的 Blender 模型
+
+点击角色名直接下载对应的 `.blend`。用 Blender 5.x 打开后按空格，能看到 7.5 秒的转身试镜。每份文件都带有角色、服装、贴图、关键帧、灯光和摄影机，可离线编辑和渲染。
+
+| [千问大小姐](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/qianwen.blend) · `qianwen` | [GPT 龙娘](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/gpt.blend) · `gpt` | [Gemini 猫娘](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/gemini.blend) · `gemini` |
+| :---: | :---: | :---: |
+| [DeepSeek 小鲸鱼](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/deepseek.blend) · `deepseek` | [Claude 老师](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/claude.blend) · `claude` | [GLM 学姐](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/glm.blend) · `glm` |
+| [Grok 妹妹](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/grok.blend) · `grok` | [豆包店主](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/doubao.blend) · `doubao` | [用户 2.0](https://raw.githubusercontent.com/WwhdsOne/town-story-engine-blender/main/assets/cast/user2.blend) · `user2` |
 
 <p align="center">
   <img src="docs/glm.webp" width="234" alt="GLM 学姐转身试镜，黑狐耳随头部转动，白尖黑尾从腰后摆动">
   <img src="docs/cast.jpg" width="390" alt="Blender 实拍角色图鉴，九位 AI 娘和用户">
 </p>
 
-在剧本里写 `glm` 或 `GLM 学姐` 就能让她出场，例如 `glm：同一篇论文，隔三天换一个研究对象。`
+剧本里使用表中的 ID 或角色名，例如 `glm：同一篇论文，隔三天换一个研究对象。`
 
-打开 [glm.blend](assets/cast/glm.blend)，按空格播放 7.5 秒转身动画。贴图已打包，可单独打开文件调整模型和关键帧。剧本拍摄时，Blender 按[角色配置](assets/cast/README.md)和[狐耳与尾巴的造型代码](studio/glm.py)装配角色，独立试镜文件的编辑不会自动同步到剧本。
+拍摄时引擎按[角色索引和造型代码](assets/cast/README.md)装配人物。单独编辑试镜文件不会改动剧本中的角色。
 
 想加新角色？欢迎带上能分享的模型源码、索引和试镜图[提交 PR](https://github.com/WwhdsOne/town-story-engine-blender/pulls)，也可以去 [UP 主的 B 站空间](https://space.bilibili.com/85778548) 留言，告诉我你想看谁出场。
 

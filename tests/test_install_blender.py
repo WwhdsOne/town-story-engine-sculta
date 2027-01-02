@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 import zipfile
 
-from studio import ASSETS, eevee, shoot
+from studio import ASSETS, catalog, eevee, shoot
 
 source = Path(__file__).resolve().parents[1] / "skills/town-studio/scripts/install.py"
 spec = importlib.util.spec_from_file_location("town_install", source)
@@ -148,12 +148,13 @@ class BlenderSetup(unittest.TestCase):
 
 
 class InstalledBundle(unittest.TestCase):
-    def test_open_glm(self):
+    def test_open_cast(self):
         from studio.glm import fox
 
         self.assertTrue(callable(fox))
-        model = ASSETS / "cast/glm.blend"
-        self.assertGreater(model.stat().st_size, 0)
+        models = [ASSETS / "cast" / f"{key}.blend" for key in catalog("cast") if key != "user"]
+        for model in models:
+            self.assertGreater(model.stat().st_size, 0, model)
         blender = eevee.find_blender()
         if not blender:
             self.skipTest("需要 Blender 5.x 打开试镜工程")
@@ -163,11 +164,30 @@ class InstalledBundle(unittest.TestCase):
                 "--background",
                 "--factory-startup",
                 "--disable-autoexec",
-                model,
                 "--python-exit-code",
                 "1",
                 "--python-expr",
-                "import bpy; assert all('GLM · '+p in bpy.data.objects for p in ('左耳', '右耳', '狐尾', '白色尾尖'))",
+                """
+import bpy, sys
+from pathlib import Path
+
+for path in sys.argv[sys.argv.index("--") + 1:]:
+    actor = Path(path).stem
+    bpy.ops.wm.open_mainfile(filepath=path, load_ui=False, use_scripts=False)
+    scene = bpy.context.scene
+    assert (scene.frame_start, scene.frame_end, scene.render.fps / scene.render.fps_base) == (1, 180, 24), actor
+    assert bpy.data.images and all(im.packed_file for im in bpy.data.images), actor
+    assert not bpy.utils.blend_paths(packed=False), actor
+    head = bpy.data.objects[actor + "_Head"]
+    scene.frame_set(1)
+    front = head.matrix_world.col[1].copy()  # 头部局部 +Y 指向正面。
+    scene.frame_set(90)
+    assert head.matrix_world.col[1].dot(front) < 0, actor
+    if actor == "glm":
+        assert all("GLM · " + p in bpy.data.objects for p in ("左耳", "右耳", "狐尾", "白色尾尖"))
+""",
+                "--",
+                *models,
             ],
             check=True,
             timeout=60,

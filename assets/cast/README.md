@@ -1,6 +1,26 @@
 # 角色与穿戴
 
-GLM 学姐使用向两侧展开的黑狐耳、灰白耳绒、窄蕾丝发箍和一条白尖黑尾。耳朵跟随头部，尾巴绕腰后摆动。用 Blender 单独打开 [glm.blend](glm.blend) 可检查 180 帧转身动画。剧本中的造型定义见 [glm.py](../../studio/glm.py)。`scholar.glb` 是侧边 Z 字发饰。
+## 在 Blender 里试镜
+
+九位 AI 娘各有一份独立的 Blender 工程。下载单个 `.blend` 文件，用 Blender 5.x 打开，按空格播放 7.5 秒转身动画（24 fps，共 180 帧）。贴图和关键帧都在文件里，无需安装小镇引擎。
+
+| 角色 | 剧本 ID | 试镜工程 |
+| --- | --- | --- |
+| 千问大小姐 | `qianwen` | [qianwen.blend](qianwen.blend) |
+| GPT 龙娘 | `gpt` | [gpt.blend](gpt.blend) |
+| Gemini 猫娘 | `gemini` | [gemini.blend](gemini.blend) |
+| DeepSeek 小鲸鱼 | `deepseek` | [deepseek.blend](deepseek.blend) |
+| Claude 老师 | `claude` | [claude.blend](claude.blend) |
+| GLM 学姐 | `glm` | [glm.blend](glm.blend) |
+| Grok 妹妹 | `grok` | [grok.blend](grok.blend) |
+| 豆包店主 | `doubao` | [doubao.blend](doubao.blend) |
+| 用户 2.0 | `user2` | [user2.blend](user2.blend) |
+
+## 在剧本里使用角色
+
+用表中的 ID 指定演员。引擎拍摄时按[角色索引](index.json)、GLB 穿戴和造型代码重新装配角色，单独修改试镜工程不会改变剧本成片。
+
+GLM 学姐使用向两侧展开的黑狐耳、灰白耳绒、窄蕾丝发箍和一条白尖黑尾。耳朵跟随头部，尾巴绕腰后摆动。剧本中的造型定义见 [glm.py](../../studio/glm.py)。`scholar.glb` 是侧边 Z 字发饰。
 
 `index.json` 的 `base` 从上游 R6 模型目录加载，`variant` 指定衣装和动作，`face` 指定贴图文件前缀。AI 娘的基础发色、衬色、衣料和饰边读取 `palette` 的十六进制 sRGB 色值。男主礼服的配色记录在 `palette`，实际编辑请修改 `tuxedo.glb` 中对应的线性 RGB 材质。
 
